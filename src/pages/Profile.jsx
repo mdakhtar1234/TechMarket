@@ -1,0 +1,30 @@
+import { useState } from "react";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
+
+const orders = [
+  { id: "TM-48291", date: "12 August 2026", product: "MacBook Air M2", price: "₹82,999", status: "Delivered", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=200&q=80" },
+  { id: "TM-46984", date: "29 July 2026", product: "Logitech MX Master 3S", price: "₹8,495", status: "Delivered", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=200&q=80" },
+];
+
+function Profile() {
+  const [activeTab, setActiveTab] = useState("overview");
+  const [editing, setEditing] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [details, setDetails] = useState({ firstName: "Arjun", lastName: "Mehta", email: "arjun.mehta@example.com", phone: "+91 98765 43210" });
+
+  const updateDetail = (key, value) => setDetails({ ...details, [key]: value });
+  const tabs = [["overview", "bi-grid-1x2", "Overview"], ["orders", "bi-box-seam", "Orders"], ["settings", "bi-gear", "Settings"]];
+
+  return <><Navbar /><main className="profile-page">
+    <section className="profile-hero"><div className="container"><div className="breadcrumbs"><span>Home</span><i className="bi bi-chevron-right"></i> My account</div><div className="profile-identity"><div className="profile-avatar">AM</div><div><span className="section-label">MY ACCOUNT</span><h1>Welcome back, {details.firstName}.</h1><p>Manage your profile, orders and saved devices in one place.</p></div></div></div></section>
+    <section className="profile-content"><div className="container"><div className="row g-4"><div className="col-lg-3"><aside className="profile-sidebar"><div className="profile-sidebar-user"><div className="profile-avatar small">AM</div><div><strong>{details.firstName} {details.lastName}</strong><span>Member since 2025</span></div></div><nav>{tabs.map(([key, icon, label]) => <button key={key} onClick={() => setActiveTab(key)} className={activeTab === key ? "active" : ""}><i className={`bi ${icon}`}></i>{label}</button>)}</nav><Link to="/login" className="profile-signout"><i className="bi bi-box-arrow-right"></i> Sign out</Link></aside></div><div className="col-lg-9">
+      {activeTab === "overview" && <div className="profile-main"><div className="profile-section-header"><div><span className="section-label">ACCOUNT OVERVIEW</span><h2>Your profile</h2></div><button onClick={() => { setEditing(!editing); setSaved(false); }} className="edit-profile-btn"><i className={`bi ${editing ? "bi-x-lg" : "bi-pencil"}`}></i> {editing ? "Cancel" : "Edit profile"}</button></div><div className="profile-card">{saved && <div className="profile-save-notice"><i className="bi bi-check-circle-fill"></i> Your profile has been updated.</div>}<div className="profile-card-title"><i className="bi bi-person-circle"></i><div><h5>Personal details</h5><p>Keep your account information up to date.</p></div></div><div className="row g-3">{[["First name", "firstName"], ["Last name", "lastName"], ["Email address", "email"], ["Phone number", "phone"]].map(([label, key]) => <div className="col-md-6" key={key}><label>{label}</label>{editing ? <input value={details[key]} onChange={(event) => updateDetail(key, event.target.value)} /> : <p className="profile-value">{details[key]}</p>}</div>)}</div>{editing && <div className="profile-form-actions"><button onClick={() => { setEditing(false); setSaved(true); }} className="btn btn-primary-custom">Save changes</button></div>}</div><div className="profile-summary"><div><i className="bi bi-box-seam"></i><strong>2</strong><span>orders placed</span></div><div><i className="bi bi-heart"></i><strong>3</strong><span>saved items</span></div><div><i className="bi bi-award"></i><strong>1 year</strong><span>with TechMarket</span></div></div><div className="profile-section-header recent-header"><div><span className="section-label">RECENT ACTIVITY</span><h2>Latest orders</h2></div><button onClick={() => setActiveTab("orders")} className="profile-text-button">View all <i className="bi bi-arrow-right"></i></button></div><div className="profile-orders-list">{orders.map((order) => <article className="profile-order" key={order.id}><img src={order.image} alt="" /><div className="order-info"><strong>{order.product}</strong><span>Order {order.id} · {order.date}</span></div><div><b>{order.price}</b><em>{order.status}</em></div></article>)}</div></div>}
+      {activeTab === "orders" && <div className="profile-main"><div className="profile-section-header"><div><span className="section-label">ORDER HISTORY</span><h2>Your orders</h2><p>Keep track of every TechMarket purchase.</p></div></div><div className="profile-orders-list all-orders">{orders.map((order) => <article className="profile-order" key={order.id}><img src={order.image} alt="" /><div className="order-info"><strong>{order.product}</strong><span>Order {order.id} · {order.date}</span></div><div><b>{order.price}</b><em>{order.status}</em></div><button><i className="bi bi-chevron-right"></i></button></article>)}</div></div>}
+      {activeTab === "settings" && <div className="profile-main"><div className="profile-section-header"><div><span className="section-label">ACCOUNT SETTINGS</span><h2>Preferences</h2><p>Choose how you want to hear from us.</p></div></div><div className="profile-card settings-card"><div><strong>Product updates and offers</strong><span>Receive occasional emails about new devices and special prices.</span></div><label className="settings-switch"><input type="checkbox" defaultChecked /><i></i></label></div><div className="profile-card settings-card"><div><strong>Order updates</strong><span>Receive delivery, return and payment status notifications.</span></div><label className="settings-switch"><input type="checkbox" defaultChecked /><i></i></label></div></div>}
+    </div></div></div></section>
+  </main><Footer /></>;
+}
+
+export default Profile;
