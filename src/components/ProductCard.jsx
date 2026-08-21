@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function ProductCard({ product }) {
   return (
     <div className="product-card">
@@ -51,9 +53,9 @@ function ProductCard({ product }) {
             </h5>
           </div>
 
-          <button className="btn product-btn">
+          <Link to={`/products/${product.id}`} className="btn product-btn" aria-label={`View ${product.name}`}>
             <i className="bi bi-arrow-right"></i>
-          </button>
+          </Link>
 
         </div>
 

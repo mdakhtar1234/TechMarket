@@ -11,6 +11,13 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import Profile from "./pages/Profile";
+import About from "./pages/About";
+import Compare from "./pages/Compare";
+import Contact from "./pages/Contact";
+import Dashboard from "./pages/Dashboard";
+import FAQ from "./pages/FAQ";
+import ProductDetails from "./pages/ProductDetails";
+import Terms from "./pages/Terms";
 
 
 function App() {
@@ -19,6 +26,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home/>} />
         <Route path="/products" element={<Products/>} />
+        <Route path="/products/:id" element={<ProductDetails/>} />
         <Route path="/categories" element={<Categories/>} />
         <Route path="/repair" element={<RepairServices/>} />
         <Route path="/sell" element={<SellProduct/>} />
@@ -27,6 +35,12 @@ function App() {
         <Route path="/register" element={<Register/>} />
         <Route path="/forgot-password" element={<ForgotPassword/>} />
         <Route path="/profile" element={<Profile/>} />
+        <Route path="/about" element={<About/>} />
+        <Route path="/compare" element={<Compare/>} />
+        <Route path="/contact" element={<Contact/>} />
+        <Route path="/dashboard" element={<Dashboard/>} />
+        <Route path="/faq" element={<FAQ/>} />
+        <Route path="/terms" element={<Terms/>} />
       </Routes>
     </BrowserRouter>
   );

@@ -53,6 +53,12 @@ function Navbar() {
               </NavLink>
             </li>
 
+            <li className="nav-item">
+              <NavLink className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`} to="/about">
+                About
+              </NavLink>
+            </li>
+
           </ul>
 
           <div className="d-flex align-items-center gap-3">

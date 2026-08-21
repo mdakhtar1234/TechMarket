@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Footer() {
   return (
     <footer className="footer">
@@ -97,7 +99,7 @@ function Footer() {
 
           <div>
             <a href="#">Privacy Policy</a>
-            <a href="#">Terms & Conditions</a>
+            <Link to="/terms">Terms &amp; Conditions</Link>
           </div>
 
         </div>
