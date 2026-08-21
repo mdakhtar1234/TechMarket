@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 function ProductCard({ product }) {
+  const [saved, setSaved] = useState(false);
+
   return (
     <div className="product-card">
 
@@ -10,8 +13,8 @@ function ProductCard({ product }) {
           {product.condition}
         </span>
 
-        <button className="wishlist-btn">
-          <i className="bi bi-heart"></i>
+        <button className={`wishlist-btn ${saved ? "saved" : ""}`} type="button" aria-label={`${saved ? "Remove" : "Save"} ${product.name} ${saved ? "from" : "to"} wishlist`} aria-pressed={saved} onClick={() => setSaved((current) => !current)}>
+          <i className={`bi ${saved ? "bi-heart-fill" : "bi-heart"}`}></i>
         </button>
 
         <img
@@ -53,7 +56,7 @@ function ProductCard({ product }) {
             </h5>
           </div>
 
-          <Link to={`/products/${product.id}`} className="btn product-btn" aria-label={`View ${product.name}`}>
+          <Link to={`/products/${product.id || encodeURIComponent(product.name.toLowerCase().replaceAll(" ", "-"))}`} className="btn product-btn" aria-label={`View ${product.name}`}>
             <i className="bi bi-arrow-right"></i>
           </Link>
 

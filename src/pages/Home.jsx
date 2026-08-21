@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import CategoryCard from "../components/CategoryCard";
@@ -146,10 +147,10 @@ function Home() {
 
             </div>
 
-            <button className="view-all-btn">
+            <Link to="/products" className="view-all-btn">
               View All
               <i className="bi bi-arrow-right ms-2"></i>
-            </button>
+            </Link>
 
           </div>
 
@@ -200,10 +201,10 @@ function Home() {
                   laptops, graphics cards and gaming accessories.
                 </p>
 
-                <button className="btn btn-primary-custom">
+                <Link to="/products?category=gaming" className="btn btn-primary-custom">
                   Explore Gaming
                   <i className="bi bi-arrow-right ms-2"></i>
-                </button>
+                </Link>
 
               </div>
 
@@ -246,10 +247,10 @@ function Home() {
             Sell your used laptop or PC quickly and easily.
           </p>
 
-          <button className="btn btn-primary-custom btn-lg">
+          <Link to="/sell" className="btn btn-primary-custom btn-lg">
             Sell Your Computer
             <i className="bi bi-arrow-right ms-2"></i>
-          </button>
+          </Link>
 
         </div>
 

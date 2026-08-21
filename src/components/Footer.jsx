@@ -1,6 +1,15 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 function Footer() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const subscribe = (event) => {
+    event.preventDefault();
+    if (email.trim()) setSubscribed(true);
+  };
+
   return (
     <footer className="footer">
 
@@ -22,19 +31,19 @@ function Footer() {
 
             <div className="social-icons">
 
-              <a href="#">
+              <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="TechMarket on Facebook">
                 <i className="bi bi-facebook"></i>
               </a>
 
-              <a href="#">
+              <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="TechMarket on Instagram">
                 <i className="bi bi-instagram"></i>
               </a>
 
-              <a href="#">
+              <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="TechMarket on X">
                 <i className="bi bi-twitter-x"></i>
               </a>
 
-              <a href="#">
+              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="TechMarket on LinkedIn">
                 <i className="bi bi-linkedin"></i>
               </a>
 
@@ -46,10 +55,10 @@ function Footer() {
 
             <h6>Marketplace</h6>
 
-            <a href="#">Laptops</a>
-            <a href="#">Desktop PCs</a>
-            <a href="#">Gaming PCs</a>
-            <a href="#">Accessories</a>
+            <Link to="/products?category=laptops">Laptops</Link>
+            <Link to="/products?category=desktops">Desktop PCs</Link>
+            <Link to="/products?category=gaming">Gaming PCs</Link>
+            <Link to="/products?category=accessories">Accessories</Link>
 
           </div>
 
@@ -57,10 +66,10 @@ function Footer() {
 
             <h6>Services</h6>
 
-            <a href="#">Repair</a>
-            <a href="#">Sell Your PC</a>
-            <a href="#">Compare</a>
-            <a href="#">Support</a>
+            <Link to="/repair">Repair</Link>
+            <Link to="/sell">Sell Your PC</Link>
+            <Link to="/compare">Compare</Link>
+            <Link to="/contact">Support</Link>
 
           </div>
 
@@ -72,18 +81,23 @@ function Footer() {
               Subscribe to get the latest products and offers.
             </p>
 
-            <div className="newsletter">
+            <form className="newsletter" onSubmit={subscribe}>
 
               <input
                 type="email"
                 placeholder="Your email address"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                aria-label="Email address for newsletter"
+                required
               />
 
-              <button>
+              <button type="submit" aria-label="Subscribe to newsletter">
                 <i className="bi bi-arrow-right"></i>
               </button>
 
-            </div>
+            </form>
+            {subscribed && <small className="newsletter-success">You are on the list. Welcome in.</small>}
 
           </div>
 
@@ -98,7 +112,7 @@ function Footer() {
           </span>
 
           <div>
-            <a href="#">Privacy Policy</a>
+            <Link to="/privacy">Privacy Policy</Link>
             <Link to="/terms">Terms &amp; Conditions</Link>
           </div>
 

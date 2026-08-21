@@ -1,6 +1,10 @@
+import { Link } from "react-router-dom";
+
 function CategoryCard({ icon, title, count }) {
+  const categoryPath = title === "Laptops" ? "laptops" : title === "Desktop PCs" ? "desktops" : title.toLowerCase();
+
   return (
-    <div className="category-card">
+    <Link to={`/products?category=${categoryPath}`} className="category-card">
 
       <div className="category-icon">
         <i className={`bi ${icon}`}></i>
@@ -12,7 +16,7 @@ function CategoryCard({ icon, title, count }) {
 
       <i className="bi bi-arrow-up-right category-arrow"></i>
 
-    </div>
+    </Link>
   );
 }
 

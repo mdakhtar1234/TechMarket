@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Hero() {
   return (
     <section className="hero-section">
@@ -25,14 +27,14 @@ function Hero() {
 
             <div className="hero-buttons">
 
-              <button className="btn btn-primary-custom btn-lg me-3">
+              <Link to="/products" className="btn btn-primary-custom btn-lg me-3">
                 Explore Products
                 <i className="bi bi-arrow-right ms-2"></i>
-              </button>
+              </Link>
 
-              <button className="btn btn-outline-light btn-lg">
+              <Link to="/sell" className="btn btn-outline-light btn-lg">
                 Sell Your Computer
-              </button>
+              </Link>
 
             </div>
 

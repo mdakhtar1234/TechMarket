@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Services() {
 
   const services = [
@@ -61,10 +63,10 @@ function Services() {
 
                 <p>{service.description}</p>
 
-                <a href="#">
+                <Link to="/repair">
                   Learn More
                   <i className="bi bi-arrow-right ms-2"></i>
-                </a>
+                </Link>
 
               </div>
 

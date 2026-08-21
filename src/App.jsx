@@ -15,9 +15,14 @@ import About from "./pages/About";
 import Compare from "./pages/Compare";
 import Contact from "./pages/Contact";
 import UserDashboard from "./pages/UserDashboard";
+import Checkout from "./pages/Checkout";
 import FAQ from "./pages/FAQ";
 import ProductDetails from "./pages/ProductDetails";
 import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
+import OrderDetailsByUser from "./pages/OrderDetailsByUser";
+import PamentProcess from "./pages/PamentProcess";
+import AddToCard from "./pages/AddToCard";
 
 
 function App() {
@@ -40,8 +45,13 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/dashboard" element={<UserDashboard />} />
         <Route path="/user-dashboard" element={<UserDashboard />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/cart" element={<AddToCard />} />
+        <Route path="/payment" element={<PamentProcess />} />
+        <Route path="/orders/:id" element={<OrderDetailsByUser />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
       </Routes>
     </BrowserRouter>
   );

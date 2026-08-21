@@ -15,6 +15,8 @@ function Navbar() {
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-label="Toggle navigation"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
@@ -65,6 +67,10 @@ function Navbar() {
 
             <NavLink to="/wishlist" className={({ isActive }) => `nav-icon ${isActive ? "active" : ""}`}>
               <i className="bi bi-heart"></i>
+            </NavLink>
+
+            <NavLink to="/cart" aria-label="Shopping cart" className={({ isActive }) => `nav-icon ${isActive ? "active" : ""}`}>
+              <i className="bi bi-bag"></i>
             </NavLink>
 
             <NavLink to="/login" className={({ isActive }) => `nav-icon ${isActive ? "active" : ""}`}>
